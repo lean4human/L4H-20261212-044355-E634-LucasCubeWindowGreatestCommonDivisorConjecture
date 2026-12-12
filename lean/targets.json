@@ -24,6 +24,30 @@
           "value": "该猜想问两个端点差能否确定固定正偶数长度的所有卢卡斯数立方和的最大公因数，其中系数取决于六是否整除窗口长度。"
         }
       },
+      "review": {
+        "boundary_cases": "The positivity and evenness guards exclude zero and odd lengths. Shift zero is included. Length two enters the second branch and length six enters the first branch.",
+        "correspondence": {
+          "conclusion": "When six divides the length, the window greatest common divisor equals the endpoint greatest common divisor. In the other case, twice the window greatest common divisor equals the same endpoint greatest common divisor.",
+          "correspondence": "The first coordinate of the recursively updated pair gives the Lucas terms. A closed interval provides the summation indices, and the range over natural shifts provides the full family. Clearing the denominator two preserves the second equality exactly.",
+          "definitions": "Definition Two dot One fixes the Lucas seeds and recurrence. The window convention uses all nonnegative shifts of the interval from one through the length. The target takes the greatest common divisor of the full family of cubic sums.",
+          "hypotheses": "The domain consists of all positive even lengths. Every shift is a natural number and the fixed Lucas seeds satisfy the coprime seed convention.",
+          "reviewer": "site-review-b3XqcLeQ21tsgbvLaDefcnS1f-CiUpqxPKIJFSroL9A",
+          "scope": "The second cubic display in Question Six dot One uses the Lucas sequence and its designated endpoint offsets. The first cubic display, the higher powers inquiry, the normalization question and the odd length periodicity question have distinct source statements.",
+          "source_statement": "Question Six dot One begins on page thirteen. Its second cubic display on page fourteen proposes the two Lucas equalities at positive even lengths under the window convention of the introduction."
+        },
+        "dependencies": "The first three pages give the recurrence and window convention. Mathlib supplies the interval sum and greatest common divisors. The fixed Trureturing normalization theorem belongs to Question Six dot Two.",
+        "domains": "Length, shift and term indices are natural numbers. The sequence, sums and endpoint differences use integers. The two greatest common divisors are nonnegative and embed in the rationals for exact division.",
+        "evidence": {
+          "audit_sha256": "93cc59f88a0827b3ac277bb46e226ae2a8ea6c80a251eeee52594acce8c48f0b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4ae6ae8976f7d2395818e7cb8e2a5c61784a19dd16d2578c8a9576773945d267"
+        },
+        "nonvacuity": "Both branches occur at admissible lengths. For each such length the shift zero window exists, and its terms are positive by the two positive seeds and their additive recurrence.",
+        "preparer": "site-publication-7306f1c3d722e976c0e4bcf436d7a9ffe44ac108",
+        "reviewer": "site-review-b3XqcLeQ21tsgbvLaDefcnS1f-CiUpqxPKIJFSroL9A",
+        "source_sha256": "248a51abcac9780998465dcd5b3185c2161e8fce92fd28e005344d93ce269e26",
+        "target_digest": "0be7f76d2179e585fa5dded33fe4d2ca45eb2b54e85fe5560d8279e1e10276c3"
+      },
       "source": {
         "authors": [
           "aBa Mbirika",
@@ -35,7 +59,7 @@
         "revision": "7306f1c3d722e976c0e4bcf436d7a9ffe44ac108",
         "sha256": "248a51abcac9780998465dcd5b3185c2161e8fce92fd28e005344d93ce269e26"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0be7f76d2179e585fa5dded33fe4d2ca45eb2b54e85fe5560d8279e1e10276c3"
     }
   }
