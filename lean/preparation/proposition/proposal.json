@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(L_n)_{n\\ge 0}$ be the Lucas sequence with $L_0=2$, $L_1=1$, and $L_{n+2}=L_{n+1}+L_n$ for every integer $n\\ge 0$.",
+      "id": "lucas-definition",
+      "lean_fragment": "  let lucas (n : ℕ) : ℤ :=\n    (Nat.rec (motive := fun _ => ℤ × ℤ)\n      (2, 1) (fun _ pair => (pair.2, pair.2 + pair.1)) n).1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive even integer $k$, let",
+      "id": "positive-even-length",
+      "lean_fragment": "  ∀ k : ℕ, 0 < k → 2 ∣ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C(k)=\\gcd\\left\\{\\sum_{i=1}^{k} L_{t+i}^{3} \\;\\middle|\\; t\\in\\mathbb{Z}_{\\ge 0}\\right\\},",
+      "id": "all-shifted-cube-windows",
+      "lean_fragment": "    let window (shift : ℕ) : ℤ :=\n      Finset.sum (Finset.Icc 1 k) (fun i => lucas (shift + i) ^ 3)\n    let windowGcd := Nat.setGcd (Set.range fun shift : ℕ => (window shift).natAbs)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D(k)=\\gcd\\!\\left(L_{k+1}^{3}-1,\\, L_{k+2}^{3}-9\\right).",
+      "id": "endpoint-gcd",
+      "lean_fragment": "    let endpointGcd := Int.gcd (lucas (k + 1) ^ 3 - 1) (lucas (k + 2) ^ 3 - 9)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nC(k)=\n\\begin{cases}\nD(k), & \\text{if } 6\\mid k,\\\\\n\\tfrac12 D(k), & \\text{if } 6\\nmid k.\n\\end{cases}\n$$",
+      "id": "length-divisible-by-six",
+      "lean_fragment": "    if 6 ∣ k then windowGcd = endpointGcd else 2 * windowGcd = endpointGcd",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nC(k)=\n\\begin{cases}\nD(k), & \\text{if } 6\\mid k,\\\\\n\\tfrac12 D(k), & \\text{if } 6\\nmid k.\n\\end{cases}\n$$\nThe factor $\\tfrac12$ denotes exact multiplication in the rational numbers.",
+      "id": "length-not-divisible-by-six",
+      "lean_fragment": "    if 6 ∣ k then windowGcd = endpointGcd else 2 * windowGcd = endpointGcd",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7306f1c3d722e976c0e4bcf436d7a9ffe44ac108",
+  "reading": {
+    "en": {
+      "contribution": "The target defines the recurrence, the shifted sums, and their greatest common divisor. It gives both branches for divisibility by six and encodes the exact half by multiplying the window greatest common divisor by two.",
+      "credit": "aBa Mbirika and Jürgen Spilker proposed the Lucas cube formula in Question Six dot One of their second arXiv version. They reported Mathematica data as motivation for the two cubic conjectures.",
+      "motivation": "After studying greatest common divisors of shifted sums of first powers and squares, the paper asks whether two endpoint differences determine the greatest common divisor of all Lucas cube windows of a fixed positive even length.",
+      "statement": "For each positive even integer $k$, let\n$$\nC(k)=\\gcd\\left\\{\\sum_{i=1}^{k} L_{t+i}^{3} \\;\\middle|\\; t\\in\\mathbb{Z}_{\\ge 0}\\right\\},\n\\qquad\nD(k)=\\gcd\\!\\left(L_{k+1}^{3}-1,\\, L_{k+2}^{3}-9\\right).\n$$\nHere the greatest common divisor of the window sums is taken over every nonnegative shift, including zero. Does the following identity hold for every positive even integer $k$?\n$$\nC(k)=\n\\begin{cases}\nD(k), & \\text{if } 6\\mid k,\\\\\n\\tfrac12 D(k), & \\text{if } 6\\nmid k.\n\\end{cases}\n$$\nThe factor $\\tfrac12$ denotes exact multiplication in the rational numbers.",
+      "title": "Mbirika and Spilker’s conjecture on the greatest common divisor of consecutive Lucas cube sums"
+    },
+    "zh": {
+      "contribution": "形式化定义卢卡斯递推、各平移窗口的和以及全体窗口和的最大公因数。两个分支由六是否整除长度决定，精确的二分之一通过把窗口最大公因数乘以二来表达。",
+      "credit": "aBa Mbirika 与 Jürgen Spilker 在第二版预印本的问题六点一提出卢卡斯立方公式，并以 Mathematica 收集的数据作为提出两个立方猜想的动机。",
+      "motivation": "论文先研究所有平移窗口的一次幂和与平方和的最大公因数，随后询问固定正偶数长度的卢卡斯立方和能否由两个端点差确定。",
+      "statement": "对每个正偶整数 $k$，令\n$$\nC(k)=\\gcd\\left\\{\\sum_{i=1}^{k} L_{t+i}^{3} \\;\\middle|\\; t\\in\\mathbb{Z}_{\\ge 0}\\right\\},\n\\qquad\nD(k)=\\gcd\\!\\left(L_{k+1}^{3}-1,\\, L_{k+2}^{3}-9\\right).\n$$\n立方和的最大公因数取遍所有非负平移量，包括零。下式是否对每个正偶整数 $k$ 都成立？\n$$\nC(k)=\n\\begin{cases}\nD(k), & \\text{若 } 6\\mid k,\\\\\n\\tfrac12 D(k), & \\text{若 } 6\\nmid k.\n\\end{cases}\n$$\n系数 $\\tfrac12$ 表示在有理数中精确相乘。",
+      "title": "姆比里卡与施皮尔克关于连续卢卡斯数立方和的最大公因数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-044355-E634-LucasCubeWindowGreatestCommonDivisorConjecture",
+  "review_scope": {
+    "boundary_cases": "The positivity and evenness guards exclude zero and odd lengths. Shift zero is included. Length two enters the second branch and length six enters the first branch.",
+    "correspondence": {
+      "conclusion": "When six divides the length, the window greatest common divisor equals the endpoint greatest common divisor. In the other case, twice the window greatest common divisor equals the same endpoint greatest common divisor.",
+      "correspondence": "The first coordinate of the recursively updated pair gives the Lucas terms. A closed interval provides the summation indices, and the range over natural shifts provides the full family. Clearing the denominator two preserves the second equality exactly.",
+      "definitions": "Definition Two dot One fixes the Lucas seeds and recurrence. The window convention uses all nonnegative shifts of the interval from one through the length. The target takes the greatest common divisor of the full family of cubic sums.",
+      "hypotheses": "The domain consists of all positive even lengths. Every shift is a natural number and the fixed Lucas seeds satisfy the coprime seed convention.",
+      "reviewer": "site-review-b3XqcLeQ21tsgbvLaDefcnS1f-CiUpqxPKIJFSroL9A",
+      "scope": "The second cubic display in Question Six dot One uses the Lucas sequence and its designated endpoint offsets. The first cubic display, the higher powers inquiry, the normalization question and the odd length periodicity question have distinct source statements.",
+      "source_statement": "Question Six dot One begins on page thirteen. Its second cubic display on page fourteen proposes the two Lucas equalities at positive even lengths under the window convention of the introduction."
+    },
+    "dependencies": "The first three pages give the recurrence and window convention. Mathlib supplies the interval sum and greatest common divisors. The fixed Trureturing normalization theorem belongs to Question Six dot Two.",
+    "domains": "Length, shift and term indices are natural numbers. The sequence, sums and endpoint differences use integers. The two greatest common divisors are nonnegative and embed in the rationals for exact division.",
+    "nonvacuity": "Both branches occur at admissible lengths. For each such length the shift zero window exists, and its terms are positive by the two positive seeds and their additive recurrence.",
+    "preparer": "site-publication-7306f1c3d722e976c0e4bcf436d7a9ffe44ac108",
+    "reviewer": "site-review-b3XqcLeQ21tsgbvLaDefcnS1f-CiUpqxPKIJFSroL9A",
+    "source_sha256": "248a51abcac9780998465dcd5b3185c2161e8fce92fd28e005344d93ce269e26",
+    "target_digest": "0be7f76d2179e585fa5dded33fe4d2ca45eb2b54e85fe5560d8279e1e10276c3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "aBa Mbirika",
+      "Jürgen Spilker"
+    ],
+    "locator": "Section Six, subsection one, Question Six dot One, the Lucas cube formula on page fourteen of the second arXiv version",
+    "path": "README.md",
+    "prior_credit": "aBa Mbirika and Jürgen Spilker proposed the Lucas cube formula after collecting data with Mathematica.",
+    "revision": "7306f1c3d722e976c0e4bcf436d7a9ffe44ac108",
+    "sha256": "248a51abcac9780998465dcd5b3185c2161e8fce92fd28e005344d93ce269e26"
+  },
+  "source_digest": "248a51abcac9780998465dcd5b3185c2161e8fce92fd28e005344d93ce269e26",
+  "sources": {
+    "README.md": {
+      "sha256": "248a51abcac9780998465dcd5b3185c2161e8fce92fd28e005344d93ce269e26"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let lucas (n : ℕ) : ℤ :=\n    (Nat.rec (motive := fun _ => ℤ × ℤ)\n      (2, 1) (fun _ pair => (pair.2, pair.2 + pair.1)) n).1\n  ∀ k : ℕ, 0 < k → 2 ∣ k →\n    let window (shift : ℕ) : ℤ :=\n      Finset.sum (Finset.Icc 1 k) (fun i => lucas (shift + i) ^ 3)\n    let windowGcd := Nat.setGcd (Set.range fun shift : ℕ => (window shift).natAbs)\n    let endpointGcd := Int.gcd (lucas (k + 1) ^ 3 - 1) (lucas (k + 2) ^ 3 - 9)\n    if 6 ∣ k then windowGcd = endpointGcd else 2 * windowGcd = endpointGcd\n",
+    "state": "preparing",
+    "target_digest": "0be7f76d2179e585fa5dded33fe4d2ca45eb2b54e85fe5560d8279e1e10276c3"
+  },
+  "target_id": "proposition"
+}

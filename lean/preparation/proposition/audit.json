@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first computed term is three at index two. The pair at index zero already contains both initial terms.",
+      "clause": "lucas-definition",
+      "conclusion": "At index zero the first projection is two. One step gives one, and the first coordinate two steps later is the sum of the preceding terms.",
+      "definitions": "The recursive state stores successive integer terms. The pair starts at two and one, and the projection selects the first coordinate.",
+      "dependencies": "The target uses natural recursion and integer addition. The paper gives the recurrence and the two seeds on page three.",
+      "hypotheses": "The two initial terms are fixed by Definition Two dot One. The sum recurrence applies at every nonnegative predecessor index.",
+      "nonvacuity": "Natural recursion defines the pair at every index. Both initial terms are positive and the recurrence preserves positivity.",
+      "quantifiers": "Each natural index determines a term, and the same Lucas recurrence is used throughout all lengths and shifts.",
+      "scope_and_credit": "Definition Two dot One gives Lucas initial terms two and one. The adjacent Fibonacci conjecture uses initial terms zero and one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positivity guard excludes zero, the evenness guard excludes odd integers, and two is the first admitted length.",
+      "clause": "positive-even-length",
+      "conclusion": "Every admissible length is tested in the branch determined by divisibility by six.",
+      "definitions": "A positive integer length is represented by a natural number, and divisibility by two gives the source evenness condition.",
+      "dependencies": "The introduction sets the positive window convention. The top of page fourteen restricts the cubic conjectures to even lengths.",
+      "hypotheses": "Strict positivity and divisibility by two apply to the entire assertion for a length, including the definitions of both greatest common divisors.",
+      "nonvacuity": "Lengths two and six are positive and even, and demonstrate that the domain includes lengths in each branch.",
+      "quantifiers": "The outer universal quantifier ranges over every natural length. Its two guards specify exactly all positive even lengths.",
+      "scope_and_credit": "This length restriction applies to the Lucas cubic conjecture. The same section separately asks about higher exponents.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Shift zero starts with the term of index one. The closed interval includes both ends, and repeated sums have no effect on their greatest common divisor.",
+      "clause": "all-shifted-cube-windows",
+      "conclusion": "The set greatest common divisor gives the nonnegative greatest common divisor of the full integer family because taking magnitudes preserves divisibility.",
+      "definitions": "Each summand is the cube of the Lucas term indexed by the shift plus the summation index. The magnitudes of all sums form the set for the greatest common divisor.",
+      "dependencies": "The source introduction supplies the indices. Mathlib provides the interval, finite sum, natural magnitude and set greatest common divisor.",
+      "hypotheses": "The fixed recurrence and a positive even length determine the windows. Every natural shift is allowed.",
+      "nonvacuity": "Every admissible length has a nonempty window at shift zero. All terms in each window are positive by the recurrence and the seeds.",
+      "quantifiers": "For each eligible length, the set greatest common divisor ranges over every natural shift. Each sum ranges from one to the length inclusive.",
+      "scope_and_credit": "The Lucas cubic window specializes the paper’s full family of translated sums to exponent three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length two uses terms of index three and four. Subtracting constants after cubing is integer subtraction.",
+      "clause": "endpoint-gcd",
+      "conclusion": "The two arguments, down to their subtraction constants and exponents, agree with both lines of the Lucas display on page fourteen.",
+      "definitions": "Cube the Lucas term at length plus one and subtract one. Cube the term at length plus two and subtract nine. Take the nonnegative integer greatest common divisor.",
+      "dependencies": "Both arguments come from the second cubic display on page fourteen. Mathlib supplies the integer greatest common divisor.",
+      "hypotheses": "The endpoints use the same positive even length and the same fixed Lucas sequence as the shifted sums.",
+      "nonvacuity": "Every admissible length determines both endpoint indices, and the recurrence defines integer values at both indices.",
+      "quantifiers": "For every admissible length the target takes the greatest common divisor of two precisely determined endpoints, independently of the shift.",
+      "scope_and_credit": "Mbirika and Spilker print nine as the second subtracted constant in each Lucas branch. The adjacent Fibonacci display subtracts one there.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Six is the first positive eligible length of this branch. The outer positivity guard excludes zero.",
+      "clause": "length-divisible-by-six",
+      "conclusion": "The endpoint greatest common divisor has coefficient one, agreeing with the first line of the Lucas display.",
+      "definitions": "The natural divisibility test leads to a direct equality of the full family greatest common divisor and the endpoint greatest common divisor.",
+      "dependencies": "The first line of the original Lucas display specifies the branch. Both greatest common divisors are defined within the target.",
+      "hypotheses": "This branch inherits positive even length and additionally applies when six divides the length.",
+      "nonvacuity": "Length six is positive and even and is a multiple of six, so the first branch is reached.",
+      "quantifiers": "Every positive even length divisible by six satisfies this branch condition and is included in the conjectured equality.",
+      "scope_and_credit": "This equality is the first branch of Mbirika and Spilker’s Lucas display in Question Six dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length two reaches this branch. An odd endpoint greatest common divisor makes the exact half equality false, as it also makes the doubled natural equality false.",
+      "clause": "length-not-divisible-by-six",
+      "conclusion": "Twice the window greatest common divisor equals the endpoint greatest common divisor. This is equivalent in both directions to the printed half equality.",
+      "definitions": "The natural greatest common divisors embed in the rationals. Multiplying the half equality by two and using injectivity gives the natural equality.",
+      "dependencies": "The second line of the original display supplies the factor one half. Multiplication and cancellation by the positive denominator preserve the equality.",
+      "hypotheses": "Positivity and evenness still hold and six fails to divide the length. The half coefficient is exact in the rationals.",
+      "nonvacuity": "Length two is positive and even and is not a multiple of six, so an admissible length reaches this branch.",
+      "quantifiers": "Every positive even length that is not divisible by six is tested against the proposed exact half equality.",
+      "scope_and_credit": "The exact factor one half is part of the second branch of the Lucas conjecture by Mbirika and Spilker.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4ae6ae8976f7d2395818e7cb8e2a5c61784a19dd16d2578c8a9576773945d267",
+  "repository": "lean4human/L4H-20261212-044355-E634-LucasCubeWindowGreatestCommonDivisorConjecture",
+  "reviewer_operation": "site-review-b3XqcLeQ21tsgbvLaDefcnS1f-CiUpqxPKIJFSroL9A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The introduction on pages one and two supplies the full shift and window convention, Definition Two dot One on page three supplies the Lucas recurrence and seeds, and the second cubic display on page fourteen supplies the two equality branches for positive even lengths. The audit accounts for the recurrence, the length quantifier, the full family of cube sums, both endpoint differences, and each branch including the exact factor one half.",
+  "source_digest": "248a51abcac9780998465dcd5b3185c2161e8fce92fd28e005344d93ce269e26",
+  "target_id": "proposition"
+}
